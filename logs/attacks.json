@@ -1,0 +1,331 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "timestamp": "2026-03-16T15:06:58.421906",
+      "ip": "127.0.0.1",
+      "port": 2222,
+      "service": "SSH",
+      "event_type": "CONNECTION",
+      "data": {
+        "banner_grab": "SSH-2.0-OpenSSH_10.2",
+        "raw_bytes": 20
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 0,
+        "level": "LOW",
+        "reasons": []
+      }
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-03-16T15:06:58.927681",
+      "ip": "127.0.0.1",
+      "port": 2222,
+      "service": "SSH",
+      "event_type": "CREDENTIAL_ATTEMPT",
+      "data": {
+        "username": "",
+        "password": "\u0006\u001c\u0004\u0014\ufffdV\ufffd 4L\u000f\ufffd\u001e\ufffd\ufffd\ufffd!\ufffd\ufffdE",
+        "success": false
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 20,
+        "level": "MEDIUM",
+        "reasons": [
+          "credential stuffing"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-03-16T15:07:21.089889",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "service": "HTTP",
+      "event_type": "SUSPICIOUS_PATH",
+      "data": {
+        "path": "/admin",
+        "method": "GET",
+        "user_agent": "curl/8.7.1"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 15,
+        "level": "MEDIUM",
+        "reasons": [
+          "scanner UA: curl/8.7.1"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-03-16T15:07:21.095758",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "service": "HTTP",
+      "event_type": "SUSPICIOUS_PATH",
+      "data": {
+        "path": "/.env",
+        "method": "GET",
+        "user_agent": "curl/8.7.1"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 15,
+        "level": "MEDIUM",
+        "reasons": [
+          "scanner UA: curl/8.7.1"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-03-16T15:07:21.101569",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "service": "HTTP",
+      "event_type": "SUSPICIOUS_PATH",
+      "data": {
+        "path": "/wp-login.php",
+        "method": "GET",
+        "user_agent": "curl/8.7.1"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 15,
+        "level": "MEDIUM",
+        "reasons": [
+          "scanner UA: curl/8.7.1"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-03-16T15:07:21.107741",
+      "ip": "127.0.0.1",
+      "port": 8080,
+      "service": "HTTP",
+      "event_type": "SUSPICIOUS_PATH",
+      "data": {
+        "path": "/shell.php",
+        "method": "GET",
+        "user_agent": "curl/8.7.1"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 25,
+        "level": "MEDIUM",
+        "reasons": [
+          "5 attempts",
+          "scanner UA: curl/8.7.1"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "timestamp": "2026-03-16T15:07:58.733154",
+      "ip": "127.0.0.1",
+      "port": 2121,
+      "service": "FTP",
+      "event_type": "CONNECTION",
+      "data": {},
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 10,
+        "level": "LOW",
+        "reasons": [
+          "6 attempts"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-03-16T15:08:06.998186",
+      "ip": "127.0.0.1",
+      "port": 2323,
+      "service": "Telnet",
+      "event_type": "CONNECTION",
+      "data": {},
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 10,
+        "level": "LOW",
+        "reasons": [
+          "7 attempts"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-03-16T15:08:10.832248",
+      "ip": "127.0.0.1",
+      "port": 2323,
+      "service": "Telnet",
+      "event_type": "CONNECTION",
+      "data": {},
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 10,
+        "level": "LOW",
+        "reasons": [
+          "8 attempts"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-03-16T15:08:21.643597",
+      "ip": "127.0.0.1",
+      "port": 2323,
+      "service": "Telnet",
+      "event_type": "CREDENTIAL_ATTEMPT",
+      "data": {
+        "username": "Sgisa20044@!%$",
+        "password": "Sgisa20044@!%$"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 30,
+        "level": "MEDIUM",
+        "reasons": [
+          "9 attempts",
+          "credential stuffing"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-03-16T15:08:28.418872",
+      "ip": "127.0.0.1",
+      "port": 2323,
+      "service": "Telnet",
+      "event_type": "CONNECTION",
+      "data": {},
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 25,
+        "level": "MEDIUM",
+        "reasons": [
+          "10 attempts"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-03-16T15:08:34.534511",
+      "ip": "127.0.0.1",
+      "port": 2323,
+      "service": "Telnet",
+      "event_type": "CREDENTIAL_ATTEMPT",
+      "data": {
+        "username": "admin",
+        "password": "admin123"
+      },
+      "geo": {
+        "country": "Local",
+        "country_code": "LO",
+        "city": "Local Network",
+        "isp": "Local",
+        "lat": 0,
+        "lon": 0
+      },
+      "threat": {
+        "score": 55,
+        "level": "HIGH",
+        "reasons": [
+          "11 attempts",
+          "credential stuffing",
+          "targeted account: admin"
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "total": 12,
+    "ssh": 2,
+    "http": 4,
+    "ftp": 1,
+    "telnet": 5
+  },
+  "generated": "2026-03-16T15:08:34.534989"
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HoneyTrap — Live Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Share+Tech+Mono&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060101;--bg2:#0c0306;--bg3:#110408;
+  --red:#e01830;--red2:#ff2040;--reddim:#8a0f1e;
+  --gold:#e8ad50;--bone:#f8f0e4;--mid:#cfc3b2;--dim:#8a7e70;
+  --green:#4a9a6a;--orange:#e8704a;
+  --border:rgba(224,24,48,.2);
+  --D:'Cinzel',serif;--M:'Share Tech Mono',monospace;--B:'Crimson Pro',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--mid);font-family:var(--M);font-size:13px;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;} ::-webkit-scrollbar-thumb{background:var(--reddim);}
+
+
+.topbar{background:rgba(6,1,1,.95);border-bottom:1px solid var(--border);
+  padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.logo{font-family:var(--D);font-size:16px;color:var(--red);letter-spacing:4px;font-weight:900;
+  text-shadow:0 0 20px rgba(224,24,48,.5);}
+.logo span{color:var(--gold);}
+.topbar-right{display:flex;align-items:center;gap:20px;}
+.live-badge{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--green);letter-spacing:3px;}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;
+  box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.report-btn{font-family:var(--D);font-size:9px;color:var(--gold);letter-spacing:3px;
+  border:1px solid rgba(232,173,80,.4);padding:6px 16px;text-decoration:none;
+  transition:all .2s;}
+.report-btn:hover{background:rgba(232,173,80,.08);border-color:var(--gold);}
+.topbar-time{font-size:10px;color:var(--dim);letter-spacing:2px;}
+
+
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 56px);}
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;overflow-y:auto;}
+.main{padding:20px;overflow-y:auto;}
+
+
+.sb-section{padding:0 16px 20px;border-bottom:1px solid rgba(224,24,48,.08);margin-bottom:20px;}
+.sb-title{font-size:8px;color:var(--gold);letter-spacing:4px;margin-bottom:14px;}
+.stat-box{background:var(--bg3);border:1px solid var(--border);padding:14px;margin-bottom:3px;
+  display:flex;justify-content:space-between;align-items:center;transition:border-color .2s;}
+.stat-box:hover{border-color:var(--reddim);}
+.stat-label{font-size:9px;color:var(--dim);letter-spacing:2px;}
+.stat-value{font-family:var(--D);font-size:24px;color:var(--red);font-weight:900;
+  text-shadow:0 0 20px rgba(224,24,48,.4);}
+.stat-value.gold{color:var(--gold);text-shadow:0 0 20px rgba(232,173,80,.4);}
+.stat-value.green{color:var(--green);text-shadow:0 0 20px rgba(74,154,106,.4);}
+
+
+.threat-row{display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.threat-badge{font-size:8px;letter-spacing:2px;padding:2px 8px;border:1px solid;}
+.t-crit{color:var(--red2);border-color:var(--red);}
+.t-high{color:var(--orange);border-color:var(--orange);}
+.t-med{color:var(--gold);border-color:var(--gold);}
+.t-low{color:var(--green);border-color:var(--green);}
+
+
+.ip-row{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.ip-addr{font-size:11px;color:var(--bone);}
+.ip-bar-wrap{flex:1;margin:0 10px;height:2px;background:rgba(224,24,48,.1);}
+.ip-bar{height:2px;background:var(--red);transition:width .8s ease;}
+.ip-count{font-size:10px;color:var(--red);}
+
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.panel{background:var(--bg2);border:1px solid var(--border);padding:0;}
+.panel-head{padding:12px 16px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;}
+.panel-title{font-size:9px;color:var(--gold);letter-spacing:4px;}
+.panel-count{font-size:9px;color:var(--dim);}
+.panel-body{padding:16px;}
+
+
+#feed{max-height:400px;overflow-y:auto;}
+.feed-item{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.03);
+  transition:background .3s;cursor:default;}
+.feed-item:hover{background:rgba(224,24,48,.04);}
+.feed-item.new{animation:flashin .5s ease;}
+@keyframes flashin{0%{background:rgba(224,24,48,.15)}100%{background:transparent}}
+.feed-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+.feed-ip{font-size:11px;color:var(--bone);}
+.feed-svc{font-size:9px;letter-spacing:2px;}
+.feed-svc.SSH{color:#4a9ab8;}
+.feed-svc.HTTP{color:#9a6ab8;}
+.feed-svc.FTP{color:var(--gold);}
+.feed-svc.Telnet{color:var(--orange);}
+.feed-bottom{display:flex;justify-content:space-between;}
+.feed-event{font-size:10px;color:var(--mid);}
+.feed-loc{font-size:9px;color:var(--dim);}
+.feed-ts{font-size:9px;color:rgba(138,126,112,.4);}
+.feed-detail{font-size:9px;color:rgba(224,24,48,.7);font-style:italic;margin-top:2px;}
+
+
+.tbadge{font-size:8px;padding:1px 6px;border:1px solid;}
+.tbadge.CRITICAL{color:var(--red2);border-color:var(--red);}
+.tbadge.HIGH{color:var(--orange);border-color:var(--orange);}
+.tbadge.MEDIUM{color:var(--gold);border-color:var(--gold);}
+.tbadge.LOW{color:var(--green);border-color:var(--green);}
+
+
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:80px;padding:0 4px;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;background:var(--reddim);transition:height .8s ease;min-height:2px;position:relative;}
+.bar:hover{background:var(--red);}
+.bar-label{font-size:8px;color:var(--dim);writing-mode:horizontal-tb;}
+
+
+.country-item{display:flex;justify-content:space-between;padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.03);}
+.country-name{color:var(--mid);}
+.country-count{color:var(--red);}
+
+
+.cred-table{width:100%;border-collapse:collapse;}
+.cred-table th{font-size:8px;color:var(--gold);letter-spacing:2px;padding:6px 8px;
+  border-bottom:1px solid var(--border);text-align:left;}
+.cred-table td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.03);font-size:11px;}
+.cred-table tr:hover td{background:rgba(224,24,48,.04);}
+.cred-user{color:var(--bone);}
+.cred-pass{color:var(--red2);}
+.cred-ip{color:var(--mid);font-size:10px;}
+.cred-svc{color:var(--gold);font-size:9px;}
+
+
+.svc-bar-item{margin-bottom:12px;}
+.svc-bar-top{display:flex;justify-content:space-between;margin-bottom:4px;}
+.svc-bar-name{font-size:10px;color:var(--mid);}
+.svc-bar-val{font-size:10px;color:var(--red);}
+.svc-track{height:4px;background:rgba(255,255,255,.04);border-radius:2px;}
+.svc-fill{height:4px;border-radius:2px;transition:width 1s ease;}
+.svc-ssh{background:linear-gradient(90deg,#1a4a6a,#4a9ab8);}
+.svc-http{background:linear-gradient(90deg,#3a1a6a,#9a6ab8);}
+.svc-ftp{background:linear-gradient(90deg,var(--gd,#9a7030),var(--gold));}
+.svc-telnet{background:linear-gradient(90deg,#6a3a1a,var(--orange));}
+
+
+.alert-banner{background:rgba(224,24,48,.1);border:1px solid var(--red);
+  padding:10px 16px;margin-bottom:16px;display:none;
+  font-size:11px;color:var(--red2);letter-spacing:1px;
+  animation:flashin .3s ease;}
+.alert-banner.show{display:flex;align-items:center;gap:10px;}
+
+
+.empty{text-align:center;padding:40px;color:var(--dim);font-size:10px;letter-spacing:3px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">HONEY<span>TRAP</span></div>
+  <div class="topbar-right">
+    <div class="live-badge"><div class="live-dot"></div>LIVE MONITORING</div>
+    <div class="topbar-time" id="clock">--:--:--</div>
+    <a href="/report/download" class="report-btn">⬇ EXPORT REPORT</a>
+    <a href="/report" target="_blank" class="report-btn">📋 VIEW REPORT</a>
+  </div>
+</div>
+
+<div class="layout">
+  
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-title">ATTACK SUMMARY</div>
+      <div class="stat-box">
+        <span class="stat-label">TOTAL ATTACKS</span>
+        <span class="stat-value" id="s-total">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">SSH ATTEMPTS</span>
+        <span class="stat-value" id="s-ssh">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">HTTP PROBES</span>
+        <span class="stat-value gold" id="s-http">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">FTP ATTEMPTS</span>
+        <span class="stat-value gold" id="s-ftp">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">TELNET ATTACKS</span>
+        <span class="stat-value green" id="s-telnet">0</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-title">THREAT LEVELS</div>
+      <div class="threat-row">
+        <span class="threat-badge t-crit">CRITICAL</span>
+        <span id="t-critical" style="color:var(--red2)">0</span>
+      </div>
+      <div class="threat-row">
+        <span class="threat-badge t-high">HIGH</span>
+        <span id="t-high" style="color:var(--orange)">0</span>
+      </div>
+      <div class="threat-row">
+        <span class="threat-badge t-med">MEDIUM</span>
+        <span id="t-medium" style="color:var(--gold)">0</span>
+      </div>
+      <div class="threat-row">
+        <span class="threat-badge t-low">LOW</span>
+        <span id="t-low" style="color:var(--green)">0</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-title">TOP ATTACKING IPs</div>
+      <div id="top-ips"></div>
+    </div>
+
+    <div class="sb-section" style="border:none">
+      <div class="sb-title">TOP COUNTRIES</div>
+      <div id="countries"></div>
+    </div>
+  </div>
+
+  
+  <div class="main">
+    <div class="alert-banner" id="alert-banner">
+      <span>🔴</span>
+      <span id="alert-text"></span>
+    </div>
+
+    <div class="grid-2">
+      
+      <div class="panel" style="grid-column:1/2">
+        <div class="panel-head">
+          <span class="panel-title">LIVE ATTACK FEED</span>
+          <span class="panel-count" id="feed-count">0 events</span>
+        </div>
+        <div id="feed">
+          <div class="empty">WAITING FOR ATTACKERS...</div>
+        </div>
+      </div>
+
+      
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">SERVICE ACTIVITY</span></div>
+          <div class="panel-body">
+            <div class="svc-bar-item">
+              <div class="svc-bar-top"><span class="svc-bar-name">SSH</span><span class="svc-bar-val" id="b-ssh">0</span></div>
+              <div class="svc-track"><div class="svc-fill svc-ssh" id="bf-ssh" style="width:0%"></div></div>
+            </div>
+            <div class="svc-bar-item">
+              <div class="svc-bar-top"><span class="svc-bar-name">HTTP</span><span class="svc-bar-val" id="b-http">0</span></div>
+              <div class="svc-track"><div class="svc-fill svc-http" id="bf-http" style="width:0%"></div></div>
+            </div>
+            <div class="svc-bar-item">
+              <div class="svc-bar-top"><span class="svc-bar-name">FTP</span><span class="svc-bar-val" id="b-ftp">0</span></div>
+              <div class="svc-track"><div class="svc-fill svc-ftp" id="bf-ftp" style="width:0%"></div></div>
+            </div>
+            <div class="svc-bar-item">
+              <div class="svc-bar-top"><span class="svc-bar-name">TELNET</span><span class="svc-bar-val" id="b-telnet">0</span></div>
+              <div class="svc-track"><div class="svc-fill svc-telnet" id="bf-telnet" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">ATTACK TIMELINE (24H)</span></div>
+          <div class="panel-body">
+            <div class="bar-chart" id="timeline-chart">
+              <div class="empty" style="width:100%">NO DATA YET</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-head">
+        <span class="panel-title">HARVESTED CREDENTIALS</span>
+        <span class="panel-count" id="cred-count">0 captured</span>
+      </div>
+      <div class="panel-body" style="padding:0">
+        <table class="cred-table">
+          <thead><tr>
+            <th>TIME</th><th>IP ADDRESS</th><th>SERVICE</th><th>USERNAME</th><th>PASSWORD</th>
+          </tr></thead>
+          <tbody id="creds-body">
+            <tr><td colspan="5" class="empty">NO CREDENTIALS CAPTURED YET</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+function updateClock(){
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-GB');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+
+async function fetchJSON(url){
+  const r = await fetch(url);
+  return r.json();
+}
+
+let totalKnown = 0;
+let threatCounts = {CRITICAL:0, HIGH:0, MEDIUM:0, LOW:0};
+
+async function refreshAll(){
+  try {
+    const [summary, creds] = await Promise.all([
+      fetchJSON('/api/summary'),
+      fetchJSON('/api/creds'),
+    ]);
+
+    
+    const s = summary.stats;
+    document.getElementById('s-total').textContent  = s.total  || 0;
+    document.getElementById('s-ssh').textContent    = s.ssh    || 0;
+    document.getElementById('s-http').textContent   = s.http   || 0;
+    document.getElementById('s-ftp').textContent    = s.ftp    || 0;
+    document.getElementById('s-telnet').textContent = s.telnet || 0;
+
+    
+    const tc = summary.threat_counts || {};
+    document.getElementById('t-critical').textContent = tc.CRITICAL || 0;
+    document.getElementById('t-high').textContent     = tc.HIGH     || 0;
+    document.getElementById('t-medium').textContent   = tc.MEDIUM   || 0;
+    document.getElementById('t-low').textContent      = tc.LOW      || 0;
+
+    
+    const total = Math.max(s.total || 1, 1);
+    ['ssh','http','ftp','telnet'].forEach(svc => {
+      const v = s[svc] || 0;
+      document.getElementById(`b-${svc}`).textContent   = v;
+      document.getElementById(`bf-${svc}`).style.width  = (v/total*100)+'%';
+    });
+
+    
+    const ipEl = document.getElementById('top-ips');
+    const maxHits = summary.top_ips[0]?.count || 1;
+    ipEl.innerHTML = summary.top_ips.map(({ip,count}) => `
+      <div class="ip-row">
+        <span class="ip-addr">${ip}</span>
+        <div class="ip-bar-wrap"><div class="ip-bar" style="width:${count/maxHits*100}%"></div></div>
+        <span class="ip-count">${count}</span>
+      </div>`).join('') || '<div class="empty">NO ATTACKS YET</div>';
+
+    
+    const cEl = document.getElementById('countries');
+    cEl.innerHTML = Object.entries(summary.countries).map(([c,n]) =>
+      `<div class="country-item"><span class="country-name">${c}</span><span class="country-count">${n}</span></div>`
+    ).join('') || '<div class="empty">NO DATA</div>';
+
+    
+    document.getElementById('cred-count').textContent = creds.length + ' captured';
+    const credBody = document.getElementById('creds-body');
+    if(creds.length === 0){
+      credBody.innerHTML = '<tr><td colspan="5" class="empty">NO CREDENTIALS CAPTURED YET</td></tr>';
+    } else {
+      credBody.innerHTML = creds.map(c => `
+        <tr>
+          <td style="color:var(--dim);font-size:10px">${(c.ts||'').slice(11,19)}</td>
+          <td class="cred-ip">${c.ip}</td>
+          <td class="cred-svc">${c.service}</td>
+          <td class="cred-user">${escHtml(c.username||'')}</td>
+          <td class="cred-pass">${escHtml(c.password||'')}</td>
+        </tr>`).join('');
+    }
+
+    
+    renderTimeline(summary);
+
+  } catch(e){}
+}
+
+function renderTimeline(summary){
+  const tl = summary.stats; 
+  const el = document.getElementById('timeline-chart');
+ 
+  fetchJSON('/api/timeline').then(data => {
+    const entries = Object.entries(data);
+    if(!entries.length){ return; }
+    const max = Math.max(...entries.map(([,v])=>v), 1);
+    el.innerHTML = entries.map(([h,v]) => `
+      <div class="bar-wrap">
+        <div class="bar" style="height:${Math.max(v/max*76,2)}px" title="${h}: ${v} attacks"></div>
+        <span class="bar-label">${h.slice(0,2)}</span>
+      </div>`).join('');
+  }).catch(()=>{});
+}
+
+
+let feedCount = 0;
+const feedEl = document.getElementById('feed');
+
+function addFeedItem(e, isNew=true){
+  const ts   = (e.timestamp||'').slice(11,19);
+  const geo  = e.geo || {};
+  const loc  = [geo.city, geo.country].filter(Boolean).join(', ') || 'Unknown';
+  const lvl  = (e.threat||{}).level || 'LOW';
+  const data = e.data || {};
+  let detail = '';
+  if(data.username) detail = `<div class="feed-detail">tried: ${escHtml(data.username)}:${escHtml(data.password||'?')}</div>`;
+  else if(data.path) detail = `<div class="feed-detail">${data.method||'GET'} ${escHtml(data.path)}</div>`;
+  else if(data.command) detail = `<div class="feed-detail">cmd: ${escHtml(data.command.slice(0,50))}</div>`;
+
+  const el = document.createElement('div');
+  el.className = 'feed-item' + (isNew?' new':'');
+  el.innerHTML = `
+    <div class="feed-top">
+      <span class="feed-ip">${e.ip}</span>
+      <span class="feed-svc ${e.service}">${e.service}</span>
+      <span class="tbadge ${lvl}">${lvl}</span>
+    </div>
+    <div class="feed-bottom">
+      <span class="feed-event">${e.event_type}</span>
+      <span class="feed-loc">${loc}</span>
+      <span class="feed-ts">${ts}</span>
+    </div>
+    ${detail}`;
+
+  
+  const empty = feedEl.querySelector('.empty');
+  if(empty) empty.remove();
+
+  if(isNew){
+    feedEl.insertBefore(el, feedEl.firstChild);
+  } else {
+    feedEl.appendChild(el);
+  }
+
+  
+  while(feedEl.children.length > 100) feedEl.removeChild(feedEl.lastChild);
+
+  feedCount++;
+  document.getElementById('feed-count').textContent = feedCount + ' events';
+
+  
+  if(lvl === 'CRITICAL' && isNew){
+    const banner = document.getElementById('alert-banner');
+    document.getElementById('alert-text').textContent =
+      `CRITICAL THREAT: ${e.ip} — ${e.event_type} on ${e.service}`;
+    banner.classList.add('show');
+    setTimeout(()=>banner.classList.remove('show'), 8000);
+  }
+}
+
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+
+async function loadExisting(){
+  const events = await fetchJSON('/api/events');
+  events.reverse().forEach(e => addFeedItem(e, false));
+}
+
+
+function connectSSE(){
+  const es = new EventSource('/stream');
+  es.onmessage = e => {
+    try{
+      const event = JSON.parse(e.data);
+      addFeedItem(event, true);
+      refreshAll();
+    }catch(err){}
+  };
+  es.onerror = () => setTimeout(connectSSE, 3000);
+}
+
+
+loadExisting().then(()=>{
+  refreshAll();
+  connectSSE();
+  setInterval(refreshAll, 10000);
+});
+</script>
+</body>
+</html>
